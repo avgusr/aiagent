@@ -2,6 +2,8 @@
 # grabs the content of a foile and returns it as a string
 import os
 
+from google.genai import types
+
 from config.config import CHARACTER_LIMIT
 
 
@@ -31,3 +33,18 @@ def get_file_content(working_directory: str, file_path: str) -> str:
     #             capped_text += characer
     #         else:
     #             break
+
+
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="Securely reads and returns as a string the content of a specified file within a given working directory, handling errors and very large files by returning informative error or truncation messages as needed.Constrained to the working directory.",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="Indicates the path to the files  you want to read, relative to the working directory.",
+            ),
+        },
+    ),
+)
